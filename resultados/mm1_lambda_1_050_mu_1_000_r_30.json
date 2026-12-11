@@ -1,0 +1,77 @@
+{
+  "modelo": "M/M/1",
+  "parametros": {
+    "lam": 1.05,
+    "mu": 1.0,
+    "vehiculos": 50000,
+    "warmup": 5000,
+    "replicas": 30,
+    "semilla": 42
+  },
+  "teoria": null,
+  "simulacion": {
+    "rho": {
+      "media": 1.0,
+      "li": 1.0,
+      "ls": 1.0
+    },
+    "L": {
+      "media": 1367.5226342778974,
+      "li": 1303.6111400963093,
+      "ls": 1431.4341284594855
+    },
+    "Lq": {
+      "media": 1366.5226342778956,
+      "li": 1302.6111400963084,
+      "ls": 1430.4341284594827
+    },
+    "W": {
+      "media": 1376.7863002134002,
+      "li": 1310.7479587661092,
+      "ls": 1442.8246416606912
+    },
+    "Wq": {
+      "media": 1375.78579959887,
+      "li": 1309.748530694921,
+      "ls": 1441.8230685028188
+    }
+  },
+  "comparaciones": {
+    "rho": {
+      "teoria": null,
+      "teoria_dentro_ic95": null
+    },
+    "L": {
+      "teoria": null,
+      "teoria_dentro_ic95": null
+    },
+    "Lq": {
+      "teoria": null,
+      "teoria_dentro_ic95": null
+    },
+    "W": {
+      "teoria": null,
+      "teoria_dentro_ic95": null
+    },
+    "Wq": {
+      "teoria": null,
+      "teoria_dentro_ic95": null
+    }
+  },
+  "ley_little": {
+    "L_simulada": 1367.5226342778974,
+    "lambda_por_W": 1445.6256152240703,
+    "diferencia_absoluta": 78.10298094617292
+  },
+  "advertencias": [
+    "rho >= 1: el sistema es inestable y no existe regimen estable teorico."
+  ],
+  "unidades": {
+    "lam": "vehiculos/minuto",
+    "mu": "vehiculos/minuto",
+    "W": "minutos",
+    "Wq": "minutos"
+  },
+  "nombre_escenario": "inestable",
+  "criterio_clasificacion": "inestable"
+}

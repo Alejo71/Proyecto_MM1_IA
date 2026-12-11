@@ -1,0 +1,82 @@
+{
+  "modelo": "M/M/1",
+  "parametros": {
+    "lam": 0.8,
+    "mu": 1.0,
+    "vehiculos": 100,
+    "warmup": 10,
+    "replicas": 3,
+    "semilla": 42
+  },
+  "teoria": {
+    "rho": 0.8,
+    "L": 4.000000000000001,
+    "Lq": 3.2000000000000015,
+    "W": 5.000000000000001,
+    "Wq": 4.000000000000001
+  },
+  "simulacion": {
+    "rho": {
+      "media": 0.774678759584492,
+      "li": 0.45631492587720507,
+      "ls": 1.0930425932917789
+    },
+    "L": {
+      "media": 2.9332605494496398,
+      "li": -0.8909638537960425,
+      "ls": 6.757484952695322
+    },
+    "Lq": {
+      "media": 2.158581789865147,
+      "li": -1.3713692631064287,
+      "ls": 5.688532842836723
+    },
+    "W": {
+      "media": 3.8519786402831317,
+      "li": -0.9379553049154778,
+      "ls": 8.641912585481741
+    },
+    "Wq": {
+      "media": 2.832340149444946,
+      "li": -1.7274614653030906,
+      "ls": 7.392141764192983
+    }
+  },
+  "comparaciones": {
+    "rho": {
+      "teoria": 0.8,
+      "teoria_dentro_ic95": true
+    },
+    "L": {
+      "teoria": 4.000000000000001,
+      "teoria_dentro_ic95": true
+    },
+    "Lq": {
+      "teoria": 3.2000000000000015,
+      "teoria_dentro_ic95": true
+    },
+    "W": {
+      "teoria": 5.000000000000001,
+      "teoria_dentro_ic95": true
+    },
+    "Wq": {
+      "teoria": 4.000000000000001,
+      "teoria_dentro_ic95": true
+    }
+  },
+  "ley_little": {
+    "L_simulada": 2.9332605494496398,
+    "lambda_por_W": 3.0815829122265055,
+    "diferencia_absoluta": 0.14832236277686572
+  },
+  "advertencias": [
+    "Pocas replicas: intervalos de confianza potencialmente amplios.",
+    "Muestra corta: puede no alcanzarse el estado estable."
+  ],
+  "unidades": {
+    "lam": "vehiculos/minuto",
+    "mu": "vehiculos/minuto",
+    "W": "minutos",
+    "Wq": "minutos"
+  }
+}
