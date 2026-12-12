@@ -51,6 +51,15 @@
 - Conclusiones del grupo.
 - Acciones futuras.
 
+## 7. Detalle de soporte en el README
+
+El detalle de roles, ejecución, prompt engineering, corroboración de resultados y uso de IA está en `README.md`, en las secciones "Roles: quién hace qué", "Cómo ejecutarlo paso a paso", "Prompt engineering aplicado al Gem", "Cómo el LLM ayuda a corroborar los resultados", "Cómo se relaciona el LLM con la ejecución del modelo" y "Declaración de uso de IA". Ese detalle complementa el informe; el documento principal sigue limitado a seis páginas.
+
+Entregables de evidencia:
+
+- `evidencias/registro_iteraciones.md`.
+- Capturas de cada iteración en `evidencias/` (`iteracion_01.png`, `iteracion_02.png`, `iteracion_03.png`). `[PENDIENTE: agregar capturas]`
+
 ## Anexos fuera del limite principal
 
 - Registro completo de iteraciones.

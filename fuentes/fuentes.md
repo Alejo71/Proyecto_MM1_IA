@@ -21,7 +21,7 @@ Agrega a este documento referencias completas utilizadas por el grupo y cargalas
 
 ## Referencias reales a verificar
 
-- Gross, D., Shortle, J. F., Thompson, J. M., & Harris, C. M. (2008). *Fundamentals of Queueing Theory*.
-- Little, J. D. C. (1961). A proof for the queuing formula: L = lambda W. *Operations Research*.
+- Gross, D., Shortle, J. F., Thompson, J. M., & Harris, C. M. (2008). *Fundamentals of Queueing Theory*. `[PENDIENTE: verificar edicion, paginas y datos completos]`
+- Little, J. D. C. (1961). A proof for the queuing formula: L = lambda W. *Operations Research*. `[PENDIENTE: verificar edicion, paginas y datos completos]`
 
 Verifica edicion, paginas y datos bibliograficos antes de entregar.
