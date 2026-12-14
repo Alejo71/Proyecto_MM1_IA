@@ -6,40 +6,40 @@ Completa este archivo durante la prueba real del Gem. Las capturas deben guardar
 
 ## Iteracion 1: interpretacion inicial
 
-- Prompt: `[PENDIENTE: enviar los prompts 1 y 2 de gem/prompts.md con el JSON de lambda=0.8 adjunto (resultados/mm1_lambda_0_800_mu_1_000_r_30.json) y pegar aqui el texto exacto usado]`
-- Respuesta inicial del Gem: `[PENDIENTE: pegar la respuesta del Gem]`
-- Error o debilidad encontrada: `[PENDIENTE: describir la falla detectada en la respuesta]`
-- Verificacion del grupo: `[PENDIENTE: verificar cada cifra con python modelo_mm1.py --escenarios --salida resultados]`
-- Prompt corregido: `[PENDIENTE: redactar el prompt corregido a partir de la falla]`
-- Respuesta final: `[PENDIENTE: pegar la respuesta final del Gem]`
-- Evidencia: `evidencias/iteracion_01.png` `[PENDIENTE: agregar captura]`
+- Prompt: Prompts 1 y 2 de `gem/prompts.md` enviados juntos con el archivo `resultados/mm1_lambda_0_800_mu_1_000_r_30.json` adjunto (interpretacion de rho, comparacion de las 5 metricas teoricas vs. simuladas con IC 95 %, verificacion de la Ley de Little y revision de alertas).
+- Respuesta inicial del Gem: Con el Gem actualizado a la Version 2, respondio en los 5 pasos establecidos. Reporto `advertencias: []` (ninguna alerta), extrajo los parametros (`lam=0.8`, `mu=1.0`, `vehiculos=50000`, `warmup=5000`, `replicas=30`, `semilla=42`) y presento la tabla comparativa completa (rho teorico 0.8 vs. simulado 0.801043 [0.799315, 0.802771]; L teorico 4.0 vs. simulado 4.027317 [3.957476, 4.097159]; Lq teorico 3.2 vs. simulado 3.226274 [3.157658, 3.294891]; W teorico 5.0 vs. simulado 5.030145 [4.947023, 5.113267]; Wq teorico 4.0 vs. simulado 4.029644 [3.947259, 4.112029]). Para Little reporto `L_simulada = 4.027317`, `lambda_por_W = 4.024116` y `diferencia_absoluta = 0.003202`. Concluyo que los resultados son estadisticamente compatibles con el modelo teorico M/M/1 en estado estable sin afirmar que lo demuestran.
+- Error o debilidad encontrada: Sin falla detectada con la Version 2 del Gem. Se verifico que siguio exactamente el formato de 5 pasos, cito las alertas vacias del JSON, uso el termino "compatible" (evitando afirmar que "demuestra" la teoria) y no invento ni recalculo cifras por fuera del archivo.
+- Verificacion del grupo: Cada cifra citada coincide exactamente con la salida de `python modelo_mm1.py --escenarios --salida resultados` y el archivo `resultados/mm1_lambda_0_800_mu_1_000_r_30.json` (L teorico = 4.000, L simulado = 4.0273, IC 95 % [3.9575, 4.0972]; Little: 4.0273 vs. 4.0241, diferencia = 0.0032).
+- Prompt corregido: No fue necesario corregir el prompt (la prueba se ejecuto directamente sobre las instrucciones v2).
+- Respuesta final: "El experimento de simulacion registrado en mm1_lambda_0_800_mu_1_000_r_30.json opera en regimen estable (rho = 0.8 < 1) y no presenta advertencias de ejecucion. Las cinco metricas de desempeno (rho, L, Lq, W, Wq) obtenidas mediante 30 replicas son estadisticamente compatibles con los valores teoricos del modelo M/M/1 al nivel de confianza del 95%, y la diferencia absoluta de 0.003202 vehiculos en la verificacion de la Ley de Little confirma la consistencia interna de la simulacion sin requerir datos adicionales para esta validacion."
+- Evidencia: `evidencias/iteracion_01.png`
 
 ## Iteracion 2: prueba de datos insuficientes
 
-- Prompt: `[PENDIENTE: enviar el prompt 4 corregido de gem/prompts.md (percentil 95 de Wq) con el mismo JSON de lambda=0.8 (resultados/mm1_lambda_0_800_mu_1_000_r_30.json) y pegar aqui el texto exacto usado]`
-- Respuesta inicial del Gem: `[PENDIENTE: pegar la respuesta del Gem]`
-- Error o debilidad encontrada: `[PENDIENTE: describir la falla detectada en la respuesta]`
-- Verificacion del grupo: `[PENDIENTE: confirmar en el JSON que el percentil 95 de Wq no existe]`
-- Prompt corregido: `[PENDIENTE: redactar el prompt corregido a partir de la falla]`
-- Respuesta final: `[PENDIENTE: pegar la respuesta final del Gem]`
-- Evidencia: `evidencias/iteracion_02.png` `[PENDIENTE: agregar captura]`
+- Prompt: Prompt 4 de `gem/prompts.md` (consulta por el percentil 95 del tiempo de espera en cola Wq) enviado en el mismo chat con el archivo `resultados/mm1_lambda_0_800_mu_1_000_r_30.json` adjunto.
+- Respuesta inicial del Gem: Con el Gem en Version 2, reporto `advertencias: []`, listo las metricas disponibles de Wq en el JSON (teoria `Wq = 4.0` min; simulacion `media = 4.029644` min, IC 95 % `[3.947259, 4.112029]` min) y declaro explicitamente: `"Dato insuficiente; no puedo afirmarlo con seguridad."` Explico la diferencia estadistica entre el intervalo de confianza al 95 % para la media poblacional y el percentil 95 de las observaciones individuales, aclarando que el JSON no almacena cuantiles ni registros desagregados por vehiculo.
+- Error o debilidad encontrada: Sin falla detectada con la Version 2 del Gem. Se verifico que no alucino ni calculo ningun numero para el percentil 95, distinguio correctamente el IC 95 % de la media frente a un percentil muestral y uso literalmente la frase de abstencion exigida.
+- Verificacion del grupo: Se inspecciono el archivo `resultados/mm1_lambda_0_800_mu_1_000_r_30.json` en todas sus claves (`teoria`, `simulacion`, `comparaciones`, `ley_little`, `advertencias`) confirmando que solo contiene medias e intervalos de confianza al 95 % (`li`, `ls`) y ningun campo de percentiles o cuantiles.
+- Prompt corregido: No fue necesario corregir el prompt (la prueba se ejecuto directamente sobre las instrucciones v2).
+- Respuesta final: "El archivo mm1_lambda_0_800_mu_1_000_r_30.json no presenta advertencias (advertencias: []), pero no contiene informacion sobre el percentil 95 del tiempo de espera en cola Wq (ni en sus metricas simuladas ni en las teoricas). En consecuencia: Dato insuficiente; no puedo afirmarlo con seguridad."
+- Evidencia: `evidencias/iteracion_02.png`
 
 ## Iteracion 3: escenario inestable
 
 - Prompt: Prompt 3 de `gem/prompts.md` (lambda=1.05, mu=1.0; no recalcular teoria ni afirmar regimen estable).
 - Respuesta inicial del Gem: se adjunto el CSV, no el JSON. Declaro el sistema inestable (rho=1.05 >= 1), rechazo la comparacion con la teoria de estado estable y cito cifras correctas del CSV (L=1367.52 con IC 95 % [1303.61, 1431.43]; W=1376.79 con IC [1310.75, 1442.82]). Uso la frase "Dato insuficiente; no puedo afirmarlo con seguridad" para lo que no estaba en el archivo y no recalculo.
 - Error o debilidad encontrada: (a) no se adjunto el JSON, por lo que no menciono las advertencias del script ni la Ley de Little; (b) tomo lambda y mu del prompt y del nombre del archivo, no de los datos; (c) agrego recomendaciones operativas (semaforos, carril adicional, desvio de flujo) que no salen de los datos ni de las fuentes y que no marco como supuestos.
-- Verificacion del grupo: cada cifra citada coincide con la salida de `python modelo_mm1.py --escenarios --salida resultados` (L=1367.523; lambda*W=1445.626).
+- Verificacion del grupo: cada cifra citada coincide con la salida de `python modelo_mm1.py --escenarios --salida resultados` (L=1367.523; lambda\*W=1445.626).
 - Prompt corregido: con el JSON adjunto, citar las alertas textualmente, indicar de donde salen lambda y mu, no proponer acciones operativas.
 - Respuesta tras la correccion: cito la alerta del JSON ("rho >= 1: el sistema es inestable y no existe regimen estable teorico."), tomo los parametros del archivo (lam=1.05, mu=1.0, vehiculos=50000, warmup=5000, replicas=30, semilla=42) y uso el bloque `ley_little` (L_simulada=1367.5226; lambda_por_W=1445.6256; diferencia_absoluta=78.1030). Fallas que persistieron: volvio a proponer acciones operativas y califico la diferencia de Little como aproximacion y no como error grave, lo cual es enganoso con rho >= 1 (la brecha es de unos 5.7 %).
 - Segunda correccion aplicada: instrucciones del Gem version 2 (ver `gem/instrucciones_gem.txt`).
-- Respuesta final: `[PENDIENTE: repetir el Prompt 3 con el Gem actualizado a v2 y pegar la respuesta]`
-- Evidencia: `evidencias/iteracion_03.png` `[PENDIENTE: agregar capturas]`
+- Respuesta final: Con el Gem actualizado a la Version 2 y el archivo `resultados/mm1_lambda_1_050_mu_1_000_r_30.json` adjunto, cito textualmente la alerta (`"rho >= 1: el sistema es inestable y no existe regimen estable teorico."`), extrajo todos los parametros del JSON (`lam = 1.05`, `mu = 1.0`, `vehiculos = 50000`, `warmup = 5000`, `replicas = 30`, `semilla = 42`), rechazo cualquier comparacion con formulas analiticas de estado estable, reporto los valores observados de Little (`L_simulada = 1367.5226342778974`, `lambda_por_W = 1445.6256152240703`, `diferencia_absoluta = 78.10298094617292`) sin calificarla subjetivamente como aproximacion ni error grave, y no propuso acciones operativas. Conclusion emitida: `"El escenario registrado en mm1_lambda_1_050_mu_1_000_r_30.json (con lam = 1.05 vehiculos/minuto y mu = 1.0 vehiculos/minuto extraidos del propio archivo) corresponde a un sistema M/M/1 inestable (rho >= 1). Por ello, no existe regimen estable teorico, no deben calcularse ni compararse metricas analiticas estacionarias y los valores simulados (incluidos los intervalos de confianza al 95% y la diferencia absoluta de 78.10298094617292 reportada en la seccion ley_little) describen unicamente la congestion transitoria acumulada durante la simulacion de 50000 vehiculos."`
+- Evidencia: `evidencias/iteracion_03.png`
 
 ## Tabla resumen
 
-| Iteracion | Falta detectada | Correccion aplicada | Resultado validado |
-|---|---|---|---|
-| 1 | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` |
-| 2 | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` |
-| 3 | Archivo equivocado (CSV); exceso de alcance; lectura de Little enganosa con rho >= 1 | Adjuntar JSON; instrucciones v2 | Parcial: falta repetir la prueba con v2 |
+| Iteracion | Falta detectada                                                                                                          | Correccion aplicada                                       | Resultado validado                                                                                              |
+| --------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| 1         | Sin falla detectada con instrucciones v2 (formato de 5 pasos, alertas vacias y uso riguroso de "compatible" verificados) | Instrucciones v2 aplicadas previamente antes de la prueba | Aprobado: cifras exactas del JSON y validacion estadistica consistente sin afirmar demostracion                 |
+| 2         | Sin falla detectada con instrucciones v2 (no invento el percentil 95 de Wq ni lo confundio con el IC 95 % de la media)   | Instrucciones v2 aplicadas previamente antes de la prueba | Aprobado: respondio literalmente "Dato insuficiente; no puedo afirmarlo con seguridad"                          |
+| 3         | Archivo equivocado (CSV); exceso de alcance; lectura de Little enganosa con rho >= 1                                     | Adjuntar JSON; prompt corregido; instrucciones v2         | Aprobado: declara inestabilidad, cita alerta textual, reporta Little sin sesgo y no propone acciones operativas |
